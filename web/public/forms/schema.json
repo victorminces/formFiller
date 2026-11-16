@@ -1,0 +1,1709 @@
+{
+  "sections": [
+    [
+      "Output",
+      [
+        [
+          "paths.signature_image",
+          "OAR signature image",
+          "file"
+        ],
+        [
+          "paths.output_dir",
+          "Output folder",
+          "folder"
+        ]
+      ]
+    ],
+    [
+      "Demographic - Client Identity",
+      [
+        [
+          "client.first_name",
+          "Current first name",
+          "text"
+        ],
+        [
+          "client.last_name",
+          "Current last name",
+          "text"
+        ],
+        [
+          "client.middle_name",
+          "Current middle name",
+          "text"
+        ],
+        [
+          "client.name_at_birth_first",
+          "First name at birth",
+          "text"
+        ],
+        [
+          "client.name_at_birth_middle",
+          "Middle name at birth",
+          "text"
+        ],
+        [
+          "client.name_at_birth_last",
+          "Last name at birth",
+          "text"
+        ],
+        [
+          "client.same_first_name",
+          "Current first name same as birth first name",
+          "bool"
+        ],
+        [
+          "client.same_last_name",
+          "Current last name same as birth last name",
+          "bool"
+        ],
+        [
+          "client.suffix_at_birth",
+          "Suffix at birth",
+          "checkgroup"
+        ],
+        [
+          "client.dob",
+          "DOB",
+          "date"
+        ],
+        [
+          "client.age",
+          "Age",
+          "text"
+        ],
+        [
+          "client.mothers_first_name",
+          "Mother's first name",
+          "text"
+        ],
+        [
+          "client.social_security_number",
+          "Social Security number",
+          "text"
+        ],
+        [
+          "client.aliases",
+          "Aliases",
+          "text"
+        ]
+      ]
+    ],
+    [
+      "Demographic - Background",
+      [
+        [
+          "client.place_of_birth_country",
+          "Birth country",
+          "text"
+        ],
+        [
+          "client.place_of_birth_state",
+          "Birth state",
+          "text"
+        ],
+        [
+          "client.place_of_birth_county",
+          "Birth county/city",
+          "text"
+        ],
+        [
+          "client.primary_language",
+          "Primary language",
+          "text"
+        ],
+        [
+          "client.preferred_language",
+          "Preferred language",
+          "text"
+        ],
+        [
+          "client.ethnicity_options",
+          "Ethnicity checkboxes",
+          "checkgroup"
+        ],
+        [
+          "client.hispanic_latino_status",
+          "Hispanic/Latino ethnicity",
+          "check_choice"
+        ],
+        [
+          "client.race_options",
+          "Race checkboxes",
+          "checkgroup"
+        ],
+        [
+          "client.education",
+          "Highest completed education",
+          "text"
+        ],
+        [
+          "client.not_currently_enrolled",
+          "Not currently enrolled",
+          "bool"
+        ]
+      ]
+    ],
+    [
+      "Demographic - Status and Contact",
+      [
+        [
+          "client.special_population_services",
+          "Special population services",
+          "checkgroup"
+        ],
+        [
+          "client.discharge",
+          "If discharged from acute 24-hour service",
+          "yes_text"
+        ],
+        [
+          "client.patient_status",
+          "Patient status",
+          "text"
+        ],
+        [
+          "client.legal_class_admission",
+          "Legal class at admission",
+          "text"
+        ],
+        [
+          "client.court_status",
+          "Conservatorship/court status",
+          "checkgroup"
+        ],
+        [
+          "client.responsible_under_18_count",
+          "# persons under 18 responsible for",
+          "text"
+        ],
+        [
+          "client.responsible_over_17_count",
+          "# persons over 17 responsible for",
+          "text"
+        ],
+        [
+          "client.phone",
+          "Primary phone",
+          "text"
+        ],
+        [
+          "client.phone_type",
+          "Phone type",
+          "text"
+        ],
+        [
+          "client.do_not_call",
+          "Do not call",
+          "bool"
+        ],
+        [
+          "client.do_not_leave_message",
+          "Do not leave message",
+          "bool"
+        ],
+        [
+          "client.address",
+          "Address",
+          "text"
+        ],
+        [
+          "client.address_physical",
+          "Physical address",
+          "bool"
+        ],
+        [
+          "client.address_mailing",
+          "Mailing address",
+          "bool"
+        ],
+        [
+          "client.marital_status",
+          "Marital status",
+          "text"
+        ],
+        [
+          "client.sex",
+          "Sex",
+          "text"
+        ],
+        [
+          "client.gender_identity",
+          "Gender identity",
+          "text"
+        ],
+        [
+          "client.sexual_orientation",
+          "Sexual orientation",
+          "text"
+        ],
+        [
+          "client.military_status",
+          "Military status",
+          "text"
+        ],
+        [
+          "client.veteran_status",
+          "Veteran status",
+          "text"
+        ]
+      ]
+    ],
+    [
+      "Insurance",
+      [
+        [
+          "insurance.medi_cal_cin",
+          "Medi-Cal CIN",
+          "text"
+        ],
+        [
+          "insurance.benefits_id",
+          "Benefits ID",
+          "text"
+        ],
+        [
+          "insurance.member_number",
+          "Member number",
+          "text"
+        ],
+        [
+          "insurance.plan_name",
+          "Plan name",
+          "text"
+        ],
+        [
+          "insurance.effective_date",
+          "Effective date",
+          "text"
+        ],
+        [
+          "insurance.pcp_name",
+          "PCP name",
+          "text"
+        ],
+        [
+          "insurance.pcp_address",
+          "PCP address",
+          "text"
+        ],
+        [
+          "insurance.pcp_phone",
+          "PCP phone",
+          "text"
+        ]
+      ]
+    ],
+    [
+      "OAR - Client and Referral",
+      [
+        [
+          "clinical.request_type",
+          "Request type",
+          "check_choice"
+        ],
+        [
+          "client.living_situation",
+          "Living situation",
+          "text"
+        ],
+        [
+          "client.living_with",
+          "If other living situation, with whom",
+          "text"
+        ],
+        [
+          "clinical.regional_center_client",
+          "Regional Center client",
+          "text"
+        ],
+        [
+          "clinical.employment_status",
+          "Employment/school status",
+          "text"
+        ],
+        [
+          "clinical.justice",
+          "If justice involvement yes",
+          "yes_text"
+        ],
+        [
+          "clinical.cfwb",
+          "If CFWB referral yes",
+          "yes_text"
+        ],
+        [
+          "clinical.cws_history",
+          "If CWS/CFWB history yes",
+          "yes_text"
+        ]
+      ]
+    ],
+    [
+      "OAR - Diagnosis and Clinical",
+      [
+        [
+          "clinical.primary_diagnosis",
+          "Primary diagnosis / ICD code",
+          "text"
+        ],
+        [
+          "clinical.other_diagnoses",
+          "Other diagnoses",
+          "text"
+        ],
+        [
+          "clinical.current_symptoms",
+          "Current symptoms",
+          "text"
+        ],
+        [
+          "clinical.problem_list_status",
+          "Problem list status",
+          "check_choice"
+        ],
+        [
+          "clinical.problem_list_date",
+          "Problem list date",
+          "date"
+        ],
+        [
+          "clinical.impairment_social",
+          "Social/relational impairment: yes",
+          "bool"
+        ],
+        [
+          "clinical.impairment_occupational",
+          "Occupational/academic impairment: yes",
+          "bool"
+        ],
+        [
+          "clinical.impairment_activities",
+          "Other activities impairment: yes",
+          "bool"
+        ],
+        [
+          "clinical.impairment_deterioration",
+          "Probability of deterioration: yes",
+          "bool"
+        ],
+        [
+          "clinical.impairment_developmental",
+          "Under-21 developmental progress: yes",
+          "bool"
+        ],
+        [
+          "clinical.significant_impairment",
+          "Explain significant impairment",
+          "text"
+        ],
+        [
+          "clinical.trauma",
+          "If trauma/abuse yes",
+          "yes_text"
+        ],
+        [
+          "clinical.substance_use",
+          "Substance use",
+          "text"
+        ],
+        [
+          "clinical.drugs_of_choice",
+          "Drug(s) of choice",
+          "text"
+        ],
+        [
+          "clinical.substance_use_impact",
+          "If current substance use, impact",
+          "text"
+        ]
+      ]
+    ],
+    [
+      "OAR - Risk and Medications",
+      [
+        [
+          "clinical.risk.suicidal",
+          "Suicidal risk",
+          "checkgroup"
+        ],
+        [
+          "clinical.risk.homicidal",
+          "Homicidal risk",
+          "checkgroup"
+        ],
+        [
+          "clinical.no_medications",
+          "No medications",
+          "bool"
+        ],
+        [
+          "clinical.medication_1_name",
+          "Medication 1 name",
+          "text"
+        ],
+        [
+          "clinical.medication_1_dosage",
+          "Medication 1 dosage",
+          "text"
+        ],
+        [
+          "clinical.medication_2_name",
+          "Medication 2 name",
+          "text"
+        ],
+        [
+          "clinical.medication_2_dosage",
+          "Medication 2 dosage",
+          "text"
+        ],
+        [
+          "clinical.medication_3_name",
+          "Medication 3 name",
+          "text"
+        ],
+        [
+          "clinical.medication_3_dosage",
+          "Medication 3 dosage",
+          "text"
+        ]
+      ]
+    ],
+    [
+      "OAR - Services",
+      [
+        [
+          "clinical.interventions",
+          "Interventions",
+          "text"
+        ],
+        [
+          "clinical.interpreter",
+          "If interpreter yes",
+          "yes_text"
+        ],
+        [
+          "clinical.sessions_count",
+          "Psychotherapy number of sessions",
+          "text"
+        ],
+        [
+          "clinical.sessions_frequency",
+          "Psychotherapy frequency",
+          "text"
+        ]
+      ]
+    ],
+    [
+      "Timeliness",
+      [
+        [
+          "clinical.referral_source",
+          "Referral source",
+          "text"
+        ],
+        [
+          "clinical.first_contact_date",
+          "First contact date",
+          "date"
+        ],
+        [
+          "clinical.first_contact_time",
+          "First contact time",
+          "text"
+        ],
+        [
+          "clinical.urgent_request",
+          "Urgent request",
+          "text"
+        ],
+        [
+          "clinical.first_appointment_offered_date",
+          "First appointment offered date",
+          "date"
+        ],
+        [
+          "clinical.first_appointment_offered_time",
+          "First appointment offered time",
+          "text"
+        ],
+        [
+          "clinical.first_appointment_rendered_date",
+          "First appointment rendered date",
+          "date"
+        ],
+        [
+          "clinical.first_appointment_rendered_time",
+          "First appointment rendered time",
+          "text"
+        ],
+        [
+          "clinical.sessions_begin_date",
+          "First psychotherapy/session date",
+          "date"
+        ],
+        [
+          "clinical.delayed_access",
+          "Delayed access beyond 10 days",
+          "text"
+        ],
+        [
+          "clinical.delay_reason",
+          "Reason for delay",
+          "text"
+        ],
+        [
+          "clinical.timeliness_delay",
+          "If delay reason other",
+          "yes_text"
+        ],
+        [
+          "clinical.follow_up_appointment_offered",
+          "Follow-up appointment offered",
+          "check_choice"
+        ],
+        [
+          "clinical.follow_up_offered_date",
+          "Follow-up offered date",
+          "date"
+        ],
+        [
+          "clinical.follow_up_rendered_date",
+          "Follow-up rendered date",
+          "date"
+        ],
+        [
+          "clinical.follow_up_delayed_access",
+          "Follow-up delayed beyond 10 days",
+          "text"
+        ],
+        [
+          "clinical.extended_wait_clinically_appropriate",
+          "Extended wait clinically appropriate",
+          "text"
+        ],
+        [
+          "clinical.timeliness_comments",
+          "Timeliness comments",
+          "text"
+        ],
+        [
+          "clinical.out_of_network_referral",
+          "Out-of-network referral",
+          "check_choice"
+        ],
+        [
+          "clinical.out_of_network_comments",
+          "Out-of-network comments",
+          "text"
+        ],
+        [
+          "clinical.access_closure_date",
+          "Access closure date",
+          "date"
+        ],
+        [
+          "clinical.access_closure_reason",
+          "Access closure reason",
+          "text"
+        ],
+        [
+          "clinical.access_closure",
+          "If access closure other",
+          "yes_text"
+        ],
+        [
+          "clinical.timeliness_general_comments",
+          "General comments",
+          "text"
+        ]
+      ]
+    ],
+    [
+      "Provider",
+      [
+        [
+          "provider.name_license",
+          "Provider name/license",
+          "text"
+        ],
+        [
+          "provider.phone",
+          "Provider phone",
+          "text"
+        ],
+        [
+          "provider.fax",
+          "Provider fax",
+          "text"
+        ],
+        [
+          "provider.date",
+          "Provider/form date",
+          "date"
+        ],
+        [
+          "provider.group_practice_name",
+          "Group practice name",
+          "text"
+        ]
+      ]
+    ]
+  ],
+  "choices": {
+    "client.sex": [
+      "",
+      "Female",
+      "Male",
+      "Intersex",
+      "Unknown",
+      "Prefer not to answer"
+    ],
+    "client.gender_identity": [
+      "",
+      "Female",
+      "Male",
+      "Non-Binary",
+      "Transgender Female",
+      "Transgender Male",
+      "Genderqueer",
+      "Questioning",
+      "Prefer not to answer",
+      "Unknown"
+    ],
+    "client.sexual_orientation": [
+      "",
+      "Heterosexual / Straight",
+      "Gay",
+      "Lesbian",
+      "Bisexual",
+      "Questioning",
+      "Prefer not to answer",
+      "Unknown"
+    ],
+    "client.ethnicity": [
+      "",
+      "Hispanic or Latino; Mexican/Mexican American",
+      "Hispanic or Latino",
+      "Not Hispanic or Latino",
+      "Unknown/Not Reported"
+    ],
+    "client.hispanic_latino_status": [
+      "",
+      "Yes",
+      "No",
+      "Unknown/Not reported"
+    ],
+    "client.race": [
+      "",
+      "White/Caucasian",
+      "Black/African American",
+      "Asian Indian",
+      "American Indian",
+      "Multiracial",
+      "Other",
+      "Unknown",
+      "Prefer not to answer"
+    ],
+    "client.primary_language": [
+      "",
+      "English",
+      "Spanish",
+      "Arabic",
+      "Tagalog",
+      "Vietnamese",
+      "Mandarin",
+      "Cantonese",
+      "Korean",
+      "Other"
+    ],
+    "client.preferred_language": [
+      "",
+      "English",
+      "Spanish",
+      "Arabic",
+      "Tagalog",
+      "Vietnamese",
+      "Mandarin",
+      "Cantonese",
+      "Korean",
+      "Other"
+    ],
+    "client.living_situation": [
+      "",
+      "Homeless",
+      "Alone",
+      "ILF",
+      "Board and Care",
+      "SNF",
+      "Other"
+    ],
+    "client.education": [
+      "",
+      "Less than high school",
+      "High school/GED",
+      "Some college",
+      "Associate degree",
+      "Bachelor's degree",
+      "Graduate degree",
+      "Unknown"
+    ],
+    "client.marital_status": [
+      "",
+      "Never Married",
+      "Married",
+      "Domestic Partnership",
+      "Divorced",
+      "Separated",
+      "Widowed",
+      "Unknown"
+    ],
+    "client.patient_status": [
+      "",
+      "Discharged Home",
+      "Discharged to a Facility",
+      "Unknown/Not reported"
+    ],
+    "clinical.primary_diagnosis": [
+      "",
+      "F43.10 - PTSD, unspecified",
+      "F43.12 - PTSD, chronic",
+      "F43.11 - PTSD, acute",
+      "F41.1 - Generalized anxiety disorder",
+      "F41.0 - Panic disorder",
+      "F41.9 - Anxiety disorder, unspecified",
+      "F33.0 - MDD, recurrent, mild",
+      "F33.1 - MDD, recurrent, moderate",
+      "F33.2 - MDD, recurrent, severe without psychotic features",
+      "F33.3 - MDD, recurrent, severe with psychotic symptoms",
+      "F32.0 - MDD, single episode, mild",
+      "F32.1 - MDD, single episode, moderate",
+      "F32.2 - MDD, single episode, severe without psychotic features",
+      "F32.3 - MDD, single episode, severe with psychotic symptoms",
+      "F43.23 - Adj d/o mixed anx/dep",
+      "F43.21 - Adj d/o depressed mood",
+      "F43.22 - Adj d/o anxiety",
+      "F90.0 - ADHD, predominantly inattentive type",
+      "F90.1 - ADHD, predominantly hyperactive/impulsive type",
+      "F90.2 - ADHD, combined type",
+      "F90.9 - ADHD, unspecified type",
+      "F31.9 - Bipolar d/o, unspecified",
+      "F31.32 - Bipolar d/o, current episode depressed, moderate",
+      "F25.9 - Schizoaffective d/o, unspecified",
+      "F29 - Psychosis, unspecified",
+      "F32.0 - MDD, single episode, mild",
+      "F32.1 - MDD, single episode, moderate",
+      "F32.2 - MDD, single episode, severe without psychotic features",
+      "F32.3 - MDD, single episode, severe with psychotic symptoms",
+      "F32.4 - MDD, single episode, in partial remission",
+      "F32.5 - MDD, single episode, in full remission",
+      "F32.9 - MDD, single episode, unspecified",
+      "F33.0 - MDD, recurrent, mild",
+      "F33.1 - MDD, recurrent, moderate",
+      "F33.2 - MDD, recurrent, severe without psychotic features",
+      "F33.3 - MDD, recurrent, severe with psychotic symptoms",
+      "F33.40 - MDD, recurrent, in remission, unspecified",
+      "F33.41 - MDD, recurrent, in partial remission",
+      "F33.42 - MDD, recurrent, in full remission",
+      "F33.9 - MDD, recurrent, unspecified",
+      "F34.1 - Persistent depressive disorder (dysthymia)",
+      "F32.A - Depression, unspecified",
+      "F39 - Unspecified mood disorder",
+      "F43.0 - Acute stress reaction",
+      "F43.10 - PTSD, unspecified",
+      "F43.11 - PTSD, acute",
+      "F43.12 - PTSD, chronic",
+      "F43.20 - Adjustment disorder, unspecified",
+      "F43.21 - Adjustment disorder with depressed mood",
+      "F43.22 - Adjustment disorder with anxiety",
+      "F43.23 - Adjustment disorder with mixed anxiety and depressed mood",
+      "F43.24 - Adjustment disorder with disturbance of conduct",
+      "F43.25 - Adjustment disorder with mixed disturbance of emotions and conduct",
+      "F43.29 - Adjustment disorder with other symptoms",
+      "F40.00 - Agoraphobia, unspecified",
+      "F40.01 - Agoraphobia with panic disorder",
+      "F40.10 - Social phobia, unspecified",
+      "F40.11 - Social phobia, generalized",
+      "F40.218 - Other animal type phobia",
+      "F40.228 - Other natural environment type phobia",
+      "F40.231 - Fear of injections and transfusions",
+      "F40.232 - Fear of other medical care",
+      "F40.233 - Fear of injury",
+      "F40.240 - Claustrophobia",
+      "F40.248 - Other situational type phobia",
+      "F40.298 - Other specified phobia",
+      "F40.9 - Phobic anxiety disorder, unspecified",
+      "F41.0 - Panic disorder",
+      "F41.1 - Generalized anxiety disorder",
+      "F41.3 - Other mixed anxiety disorders",
+      "F41.8 - Other specified anxiety disorders",
+      "F41.9 - Anxiety disorder, unspecified",
+      "F42.2 - Mixed obsessional thoughts and acts",
+      "F42.3 - Hoarding disorder",
+      "F42.4 - Excoriation disorder",
+      "F42.8 - Other obsessive-compulsive disorder",
+      "F42.9 - Obsessive-compulsive disorder, unspecified",
+      "F31.11 - Bipolar d/o, current episode manic without psychotic features, mild",
+      "F31.12 - Bipolar d/o, current episode manic without psychotic features, moderate",
+      "F31.13 - Bipolar d/o, current episode manic without psychotic features, severe",
+      "F31.2 - Bipolar d/o, current episode manic severe with psychotic features",
+      "F31.31 - Bipolar d/o, current episode depressed, mild",
+      "F31.32 - Bipolar d/o, current episode depressed, moderate",
+      "F31.4 - Bipolar d/o, current episode depressed, severe without psychotic features",
+      "F31.5 - Bipolar d/o, current episode depressed, severe with psychotic features",
+      "F31.61 - Bipolar d/o, current episode mixed, mild",
+      "F31.62 - Bipolar d/o, current episode mixed, moderate",
+      "F31.63 - Bipolar d/o, current episode mixed, severe without psychotic features",
+      "F31.64 - Bipolar d/o, current episode mixed, severe with psychotic features",
+      "F31.70 - Bipolar d/o, currently in remission, most recent episode unspecified",
+      "F31.71 - Bipolar d/o, in partial remission, most recent episode hypomanic",
+      "F31.72 - Bipolar d/o, in full remission, most recent episode hypomanic",
+      "F31.73 - Bipolar d/o, in partial remission, most recent episode manic",
+      "F31.74 - Bipolar d/o, in full remission, most recent episode manic",
+      "F31.75 - Bipolar d/o, in partial remission, most recent episode depressed",
+      "F31.76 - Bipolar d/o, in full remission, most recent episode depressed",
+      "F31.77 - Bipolar d/o, in partial remission, most recent episode mixed",
+      "F31.78 - Bipolar d/o, in full remission, most recent episode mixed",
+      "F31.81 - Bipolar II disorder",
+      "F31.89 - Other bipolar disorder",
+      "F31.9 - Bipolar disorder, unspecified",
+      "F20.0 - Paranoid schizophrenia",
+      "F20.1 - Disorganized schizophrenia",
+      "F20.2 - Catatonic schizophrenia",
+      "F20.3 - Undifferentiated schizophrenia",
+      "F20.5 - Residual schizophrenia",
+      "F20.81 - Schizophreniform disorder",
+      "F20.89 - Other schizophrenia",
+      "F20.9 - Schizophrenia, unspecified",
+      "F22 - Delusional disorders",
+      "F23 - Brief psychotic disorder",
+      "F25.0 - Schizoaffective disorder, bipolar type",
+      "F25.1 - Schizoaffective disorder, depressive type",
+      "F25.9 - Schizoaffective disorder, unspecified",
+      "F28 - Other psychotic disorder not due to a substance or known physiological condition",
+      "F29 - Unspecified psychosis not due to a substance or known physiological condition",
+      "F84.0 - Autistic disorder",
+      "F84.5 - Asperger's syndrome",
+      "F84.9 - Pervasive developmental disorder, unspecified",
+      "F88 - Other disorders of psychological development",
+      "F89 - Unspecified disorder of psychological development",
+      "F90.0 - ADHD, predominantly inattentive type",
+      "F90.1 - ADHD, predominantly hyperactive/impulsive type",
+      "F90.2 - ADHD, combined type",
+      "F90.8 - ADHD, other type",
+      "F90.9 - ADHD, unspecified type",
+      "F91.1 - Conduct disorder, childhood-onset type",
+      "F91.2 - Conduct disorder, adolescent-onset type",
+      "F91.3 - Oppositional defiant disorder",
+      "F91.8 - Other conduct disorders",
+      "F91.9 - Conduct disorder, unspecified",
+      "F10.10 - Alcohol abuse, uncomplicated",
+      "F10.20 - Alcohol dependence, uncomplicated",
+      "F11.10 - Opioid abuse, uncomplicated",
+      "F11.20 - Opioid dependence, uncomplicated",
+      "F12.10 - Cannabis abuse, uncomplicated",
+      "F12.20 - Cannabis dependence, uncomplicated",
+      "F13.10 - Sedative, hypnotic, or anxiolytic abuse, uncomplicated",
+      "F13.20 - Sedative, hypnotic, or anxiolytic dependence, uncomplicated",
+      "F14.10 - Cocaine abuse, uncomplicated",
+      "F14.20 - Cocaine dependence, uncomplicated",
+      "F15.10 - Other stimulant abuse, uncomplicated",
+      "F15.20 - Other stimulant dependence, uncomplicated",
+      "F16.10 - Hallucinogen abuse, uncomplicated",
+      "F16.20 - Hallucinogen dependence, uncomplicated",
+      "F17.200 - Nicotine dependence, unspecified, uncomplicated",
+      "F18.10 - Inhalant abuse, uncomplicated",
+      "F18.20 - Inhalant dependence, uncomplicated",
+      "F19.10 - Other psychoactive substance abuse, uncomplicated",
+      "F19.20 - Other psychoactive substance dependence, uncomplicated",
+      "F50.00 - Anorexia nervosa, unspecified",
+      "F50.01 - Anorexia nervosa, restricting type",
+      "F50.02 - Anorexia nervosa, binge eating/purging type",
+      "F50.2 - Bulimia nervosa",
+      "F50.81 - Binge eating disorder",
+      "F50.82 - Avoidant/restrictive food intake disorder",
+      "F50.89 - Other specified eating disorder",
+      "F50.9 - Eating disorder, unspecified",
+      "F44.81 - Dissociative identity disorder",
+      "F44.9 - Dissociative disorder, unspecified",
+      "F45.1 - Undifferentiated somatoform disorder",
+      "F45.21 - Hypochondriasis",
+      "F45.22 - Body dysmorphic disorder",
+      "F45.8 - Other somatoform disorders",
+      "F45.9 - Somatoform disorder, unspecified",
+      "F51.01 - Primary insomnia",
+      "F51.05 - Insomnia due to other mental disorder",
+      "F51.09 - Other insomnia not due to a substance or known physiological condition",
+      "F51.13 - Hypersomnia due to other mental disorder",
+      "F60.3 - Borderline personality disorder",
+      "F60.9 - Personality disorder, unspecified",
+      "F63.81 - Intermittent explosive disorder",
+      "F63.9 - Impulse disorder, unspecified",
+      "F01.A0 - Vascular dementia, mild, without behavioral disturbance",
+      "F01.B0 - Vascular dementia, moderate, without behavioral disturbance",
+      "F01.C0 - Vascular dementia, severe, without behavioral disturbance",
+      "F03.A0 - Unspecified dementia, mild, without behavioral disturbance",
+      "F03.B0 - Unspecified dementia, moderate, without behavioral disturbance",
+      "F03.C0 - Unspecified dementia, severe, without behavioral disturbance",
+      "F06.30 - Mood disorder due to known physiological condition, unspecified",
+      "F06.31 - Mood disorder due to known physiological condition with depressive features",
+      "F06.32 - Mood disorder due to known physiological condition with major depressive-like episode",
+      "F06.4 - Anxiety disorder due to known physiological condition",
+      "Other"
+    ],
+    "clinical.employment_status": [
+      "",
+      "Employed",
+      "Student",
+      "Homemaker",
+      "Retired",
+      "Unemployed",
+      "Seeking Work",
+      "Not in Labor Force",
+      "Unknown",
+      "Other"
+    ],
+    "clinical.regional_center_client": [
+      "",
+      "No",
+      "Yes"
+    ],
+    "clinical.impairment_social": [
+      "",
+      "Yes",
+      "No"
+    ],
+    "clinical.impairment_occupational": [
+      "",
+      "Yes",
+      "No"
+    ],
+    "clinical.impairment_activities": [
+      "",
+      "Yes",
+      "No"
+    ],
+    "clinical.impairment_deterioration": [
+      "",
+      "Yes",
+      "No"
+    ],
+    "clinical.impairment_developmental": [
+      "",
+      "Yes",
+      "No"
+    ],
+    "clinical.substance_use": [
+      "",
+      "No",
+      "History",
+      "Current"
+    ],
+    "clinical.interpreter_needed": [
+      "",
+      "No",
+      "Yes"
+    ],
+    "clinical.sessions_count": [
+      "",
+      "12",
+      "24"
+    ],
+    "clinical.sessions_frequency": [
+      "",
+      "Once a week",
+      "2x/week",
+      "Every other week",
+      "Monthly",
+      "As needed"
+    ],
+    "clinical.referral_source": [
+      "",
+      "Self",
+      "Family Member",
+      "School",
+      "Fee-For-Service Provider",
+      "Medi-Cal Managed Care Plan",
+      "Emergency Room",
+      "Mental Health Facility/Community Agency",
+      "Social Services Agency",
+      "Other Referral"
+    ],
+    "clinical.first_contact_time": [
+      "8:00 am",
+      "8:30 am",
+      "9:00 am",
+      "9:30 am",
+      "10:00 am",
+      "10:30 am",
+      "11:00 am",
+      "11:30 am",
+      "12:00 pm",
+      "12:30 pm",
+      "1:00 pm",
+      "1:30 pm",
+      "2:00 pm",
+      "2:30 pm",
+      "3:00 pm",
+      "3:30 pm",
+      "4:00 pm",
+      "4:30 pm",
+      "5:00 pm",
+      "5:30 pm"
+    ],
+    "clinical.first_appointment_offered_time": [
+      "8:00 am",
+      "8:30 am",
+      "9:00 am",
+      "9:30 am",
+      "10:00 am",
+      "10:30 am",
+      "11:00 am",
+      "11:30 am",
+      "12:00 pm",
+      "12:30 pm",
+      "1:00 pm",
+      "1:30 pm",
+      "2:00 pm",
+      "2:30 pm",
+      "3:00 pm",
+      "3:30 pm",
+      "4:00 pm",
+      "4:30 pm",
+      "5:00 pm",
+      "5:30 pm"
+    ],
+    "clinical.first_appointment_rendered_time": [
+      "8:00 am",
+      "8:30 am",
+      "9:00 am",
+      "9:30 am",
+      "10:00 am",
+      "10:30 am",
+      "11:00 am",
+      "11:30 am",
+      "12:00 pm",
+      "12:30 pm",
+      "1:00 pm",
+      "1:30 pm",
+      "2:00 pm",
+      "2:30 pm",
+      "3:00 pm",
+      "3:30 pm",
+      "4:00 pm",
+      "4:30 pm",
+      "5:00 pm",
+      "5:30 pm"
+    ],
+    "clinical.follow_up_offered_time": [
+      "8:00 am",
+      "8:30 am",
+      "9:00 am",
+      "9:30 am",
+      "10:00 am",
+      "10:30 am",
+      "11:00 am",
+      "11:30 am",
+      "12:00 pm",
+      "12:30 pm",
+      "1:00 pm",
+      "1:30 pm",
+      "2:00 pm",
+      "2:30 pm",
+      "3:00 pm",
+      "3:30 pm",
+      "4:00 pm",
+      "4:30 pm",
+      "5:00 pm",
+      "5:30 pm"
+    ],
+    "clinical.follow_up_rendered_time": [
+      "8:00 am",
+      "8:30 am",
+      "9:00 am",
+      "9:30 am",
+      "10:00 am",
+      "10:30 am",
+      "11:00 am",
+      "11:30 am",
+      "12:00 pm",
+      "12:30 pm",
+      "1:00 pm",
+      "1:30 pm",
+      "2:00 pm",
+      "2:30 pm",
+      "3:00 pm",
+      "3:30 pm",
+      "4:00 pm",
+      "4:30 pm",
+      "5:00 pm",
+      "5:30 pm"
+    ],
+    "clinical.urgent_request": [
+      "",
+      "No",
+      "Yes"
+    ],
+    "clinical.delayed_access": [
+      "",
+      "No",
+      "Yes"
+    ],
+    "clinical.follow_up_delayed_access": [
+      "",
+      "No",
+      "Yes"
+    ],
+    "clinical.follow_up_appointment_offered": [
+      "",
+      "Yes",
+      "No",
+      "N/A"
+    ],
+    "clinical.out_of_network_referral": [
+      "",
+      "Yes",
+      "No"
+    ],
+    "clinical.extended_wait_clinically_appropriate": [
+      "",
+      "No",
+      "Yes"
+    ],
+    "clinical.delay_reason": [
+      "",
+      "Member did not accept offered dates",
+      "Member accepted but did not attend",
+      "No available provider",
+      "Other"
+    ],
+    "clinical.access_closure_reason": [
+      "",
+      "Member did not accept appointment dates",
+      "Member did not attend initial appointment",
+      "Member declined treatment",
+      "Did not meet medical necessity",
+      "Unable to contact",
+      "Other"
+    ]
+  },
+  "checkChoices": {
+    "clinical.request_type": [
+      "Initial Request",
+      "Continuing Request"
+    ],
+    "clinical.problem_list_status": [
+      "Reviewed/updated",
+      "No changes"
+    ],
+    "client.hispanic_latino_status": [
+      "Yes",
+      "No",
+      "Unknown/Not reported"
+    ],
+    "client.sex": [
+      "Female",
+      "Male",
+      "Intersex",
+      "Unknown",
+      "Prefer not to answer"
+    ],
+    "client.ethnicity": [
+      "Hispanic or Latino; Mexican/Mexican American",
+      "Hispanic or Latino",
+      "Not Hispanic or Latino",
+      "Unknown/Not Reported"
+    ],
+    "client.living_situation": [
+      "Homeless",
+      "Alone",
+      "ILF",
+      "Board and Care",
+      "SNF",
+      "Other"
+    ],
+    "client.patient_status": [
+      "Discharged Home",
+      "Discharged to a Facility",
+      "Unknown/Not reported"
+    ],
+    "clinical.regional_center_client": [
+      "No",
+      "Yes"
+    ],
+    "clinical.impairment_social": [
+      "Yes",
+      "No"
+    ],
+    "clinical.impairment_occupational": [
+      "Yes",
+      "No"
+    ],
+    "clinical.impairment_activities": [
+      "Yes",
+      "No"
+    ],
+    "clinical.impairment_deterioration": [
+      "Yes",
+      "No"
+    ],
+    "clinical.impairment_developmental": [
+      "Yes",
+      "No"
+    ],
+    "clinical.substance_use": [
+      "No",
+      "History",
+      "Current"
+    ],
+    "clinical.interpreter_needed": [
+      "No",
+      "Yes"
+    ],
+    "clinical.sessions_count": [
+      "12",
+      "24"
+    ],
+    "clinical.sessions_frequency": [
+      "Once a week",
+      "2x/week",
+      "Every other week",
+      "Monthly",
+      "As needed"
+    ],
+    "clinical.urgent_request": [
+      "No",
+      "Yes"
+    ],
+    "clinical.delayed_access": [
+      "No",
+      "Yes"
+    ],
+    "clinical.follow_up_delayed_access": [
+      "No",
+      "Yes"
+    ],
+    "clinical.follow_up_appointment_offered": [
+      "Yes",
+      "No",
+      "N/A"
+    ],
+    "clinical.out_of_network_referral": [
+      "Yes",
+      "No"
+    ],
+    "clinical.extended_wait_clinically_appropriate": [
+      "No",
+      "Yes"
+    ],
+    "clinical.delay_reason": [
+      "Member did not accept offered dates",
+      "Member accepted but did not attend",
+      "No available provider",
+      "Other"
+    ],
+    "clinical.access_closure_reason": [
+      "Member did not accept appointment dates",
+      "Member did not attend initial appointment",
+      "Member declined treatment",
+      "Did not meet medical necessity",
+      "Unable to contact",
+      "Other"
+    ]
+  },
+  "checkGroups": {
+    "client.suffix_at_birth": [
+      "JR",
+      "SR",
+      "II",
+      "III",
+      "IV",
+      "V",
+      "VI"
+    ],
+    "client.ethnicity_options": [
+      "Amerasian",
+      "American Native",
+      "Asian Indian",
+      "Black",
+      "Cambodian",
+      "Chinese",
+      "Dominican",
+      "Filipino",
+      "Guamanian",
+      "Hawaiian Native",
+      "Hispanic or Latino",
+      "Japanese",
+      "Korean",
+      "Laotian",
+      "Mexican/Mexican American",
+      "Middle Eastern or North African",
+      "Multiple",
+      "Not Hispanic or Latino",
+      "Other",
+      "Other Asian",
+      "Other Pacific Islander",
+      "Samoan",
+      "Unknown/Not Reported",
+      "Vietnamese",
+      "White/Caucasian"
+    ],
+    "client.race_options": [
+      "Alaskan Native",
+      "American Indian",
+      "Asian Indian",
+      "Black/African American",
+      "Cambodian",
+      "Chinese",
+      "Filipino",
+      "Guamanian",
+      "Hawaiian",
+      "Hmong",
+      "Japanese",
+      "Korean",
+      "Laotian",
+      "Mien",
+      "Middle Eastern or North African",
+      "Multiracial",
+      "Native Hawaiian",
+      "Not Asked",
+      "Other",
+      "Other Asian",
+      "Other Pacific Islander",
+      "Prefer not to answer",
+      "Samoan",
+      "Unknown",
+      "Vietnamese",
+      "White/Caucasian"
+    ],
+    "client.special_population_services": [
+      "No",
+      "Assisted Outpatient Treatment",
+      "IEP required services",
+      "Governor's Homeless Initiative",
+      "Welfare-to-Work"
+    ],
+    "client.court_status": [
+      "Temporary Conservatorship",
+      "Lanterman-Petris-Short",
+      "Murphy",
+      "Probate",
+      "PC 2974",
+      "Representative Payee Without Conservatorship",
+      "Juvenile Court Dependent",
+      "Juvenile Ward Status Offender",
+      "Juvenile Ward Juvenile Offender",
+      "Not Applicable",
+      "Unknown/Not Reported"
+    ],
+    "clinical.risk.suicidal": [
+      "No",
+      "Ideation",
+      "Plan",
+      "Intent",
+      "History of harming self"
+    ],
+    "clinical.risk.homicidal": [
+      "No",
+      "Ideation",
+      "Plan",
+      "Intent",
+      "History of harming others"
+    ],
+    "clinical.tcm_focus": [
+      "Medical",
+      "Social",
+      "Educational",
+      "Other Services"
+    ]
+  },
+  "yesText": {
+    "client.discharge": [
+      "client.discharge_acute",
+      "client.discharge_facility",
+      "Acute 24-hour discharge / facility"
+    ],
+    "clinical.justice": [
+      "clinical.justice_system_involvement_yes",
+      "clinical.justice_system_involvement_explain",
+      "Justice system involvement"
+    ],
+    "clinical.cfwb": [
+      "clinical.cfwb_referral_yes",
+      "clinical.cfwb_psw",
+      "CFWB referral / PSW name and number"
+    ],
+    "clinical.cws_history": [
+      "clinical.cws_history_yes",
+      "clinical.cws_history",
+      "History of CWS/CFWB, when and why"
+    ],
+    "clinical.trauma": [
+      "clinical.trauma_yes",
+      "clinical.trauma_history",
+      "Trauma/abuse history explanation"
+    ],
+    "clinical.group_therapy": [
+      "clinical.group_therapy",
+      "clinical.group_therapy_details",
+      "Group therapy participants/topic"
+    ],
+    "clinical.interpreter": [
+      "clinical.interpreter_needed_yes",
+      "clinical.interpreter_language",
+      "Interpreter language"
+    ],
+    "clinical.tcm_medical": [
+      "clinical.tcm_medical",
+      "clinical.tcm_medical_explain",
+      "TCM medical explanation"
+    ],
+    "clinical.tcm_social": [
+      "clinical.tcm_social",
+      "clinical.tcm_social_explain",
+      "TCM social explanation"
+    ],
+    "clinical.tcm_educational": [
+      "clinical.tcm_educational",
+      "clinical.tcm_educational_explain",
+      "TCM educational explanation"
+    ],
+    "clinical.tcm_other": [
+      "clinical.tcm_other",
+      "clinical.tcm_other_explain",
+      "TCM other-services explanation"
+    ],
+    "clinical.timeliness_delay": [
+      "clinical.delayed_access_yes",
+      "clinical.delay_reason_other",
+      "Delay reason if other"
+    ],
+    "clinical.access_closure": [
+      "clinical.access_closed",
+      "clinical.closure_explain",
+      "Access closure explanation if other"
+    ]
+  },
+  "optionalOarServiceFields": [
+    [
+      "clinical.group_therapy",
+      "Group therapy",
+      "bool"
+    ],
+    [
+      "clinical.group_participants",
+      "Group participants",
+      "text"
+    ],
+    [
+      "clinical.group_topic",
+      "Group topic",
+      "text"
+    ],
+    [
+      "clinical.group_sessions_begin_date",
+      "Group therapy begin date",
+      "date"
+    ],
+    [
+      "clinical.group_sessions_count",
+      "Group therapy sessions",
+      "text"
+    ],
+    [
+      "clinical.group_sessions_frequency",
+      "Group therapy frequency",
+      "text"
+    ],
+    [
+      "clinical.other_service_name",
+      "Other service",
+      "text"
+    ],
+    [
+      "clinical.other_sessions_begin_date",
+      "Other service begin date",
+      "date"
+    ],
+    [
+      "clinical.other_sessions_count",
+      "Other service sessions",
+      "text"
+    ],
+    [
+      "clinical.other_sessions_frequency",
+      "Other service frequency",
+      "text"
+    ],
+    [
+      "clinical.team_conference_begin_date",
+      "Team conference begin date",
+      "date"
+    ],
+    [
+      "clinical.team_conference_units",
+      "Team conference units",
+      "text"
+    ],
+    [
+      "clinical.team_conference_frequency",
+      "Team conference frequency",
+      "text"
+    ],
+    [
+      "clinical.tcm_begin_date",
+      "TCM begin date",
+      "date"
+    ],
+    [
+      "clinical.tcm_units",
+      "TCM units",
+      "text"
+    ],
+    [
+      "clinical.tcm_frequency",
+      "TCM frequency",
+      "text"
+    ],
+    [
+      "clinical.tcm_medical",
+      "TCM medical focus",
+      "yes_text"
+    ],
+    [
+      "clinical.tcm_social",
+      "TCM social focus",
+      "yes_text"
+    ],
+    [
+      "clinical.tcm_educational",
+      "TCM educational focus",
+      "yes_text"
+    ],
+    [
+      "clinical.tcm_other",
+      "TCM other services focus",
+      "yes_text"
+    ]
+  ],
+  "extendedTextFields": [
+    "clinical.current_symptoms",
+    "clinical.delay_reason",
+    "clinical.interventions",
+    "clinical.other_diagnoses",
+    "clinical.out_of_network_comments",
+    "clinical.significant_impairment",
+    "clinical.substance_use",
+    "clinical.substance_use_impact",
+    "clinical.timeliness_comments",
+    "clinical.timeliness_general_comments",
+    "clinical.trauma_history"
+  ],
+  "required": {
+    "client.first_name": {
+      "label": "Required: Client first name",
+      "form": "OAR and Timeliness"
+    },
+    "client.last_name": {
+      "label": "Required: Client last name",
+      "form": "OAR and Timeliness"
+    },
+    "client.dob": {
+      "label": "Required: DOB",
+      "form": "OAR and Timeliness"
+    },
+    "client.ethnicity_options": {
+      "label": "Required on OAR: Client ethnicity",
+      "form": "OAR Psychotherapy"
+    },
+    "insurance.medi_cal_cin": {
+      "label": "Required: Medi-Cal number",
+      "form": "OAR and Timeliness"
+    },
+    "clinical.request_type": {
+      "label": "Required on OAR: Request type",
+      "form": "OAR Psychotherapy"
+    },
+    "clinical.primary_diagnosis": {
+      "label": "Required on OAR: Primary DSM/ICD Diagnosis with Specifier",
+      "form": "OAR Psychotherapy"
+    },
+    "clinical.current_symptoms": {
+      "label": "Required on OAR: Current Symptoms",
+      "form": "OAR Psychotherapy"
+    },
+    "clinical.problem_list_status": {
+      "label": "Required on OAR: Problem List Status",
+      "form": "OAR Psychotherapy"
+    },
+    "clinical.problem_list_date": {
+      "label": "Required on OAR: Problem List Date",
+      "form": "OAR Psychotherapy"
+    },
+    "clinical.significant_impairment": {
+      "label": "Required on OAR: Explain Significant Impairment",
+      "form": "OAR Psychotherapy"
+    },
+    "clinical.substance_use": {
+      "label": "Required on OAR: Substance Use",
+      "form": "OAR Psychotherapy"
+    },
+    "clinical.risk.suicidal": {
+      "label": "Required on OAR: Suicidal Risk",
+      "form": "OAR Psychotherapy"
+    },
+    "clinical.risk.homicidal": {
+      "label": "Required on OAR: Homicidal Risk",
+      "form": "OAR Psychotherapy"
+    },
+    "clinical.sessions_begin_date": {
+      "label": "Required on OAR: Begin Date of Sessions",
+      "form": "OAR Psychotherapy"
+    },
+    "clinical.sessions_count": {
+      "label": "Required on OAR: Number of Sessions",
+      "form": "OAR Psychotherapy"
+    },
+    "clinical.sessions_frequency": {
+      "label": "Required on OAR: Frequency",
+      "form": "OAR Psychotherapy"
+    },
+    "clinical.first_contact_date": {
+      "label": "Required on Timeliness: Date of First Contact",
+      "form": "Timeliness"
+    },
+    "clinical.referral_source": {
+      "label": "Required on Timeliness: Referral Source",
+      "form": "Timeliness"
+    },
+    "clinical.urgent_request": {
+      "label": "Required on Timeliness: Urgent Yes/No",
+      "form": "Timeliness"
+    },
+    "clinical.first_contact_time": {
+      "label": "Required on Timeliness: Time of First Contact",
+      "form": "Timeliness"
+    },
+    "clinical.follow_up_appointment_offered": {
+      "label": "Required on Timeliness: Follow-up Offered Yes/No/N/A",
+      "form": "Timeliness"
+    },
+    "clinical.out_of_network_referral": {
+      "label": "Required on Timeliness: Out-of-Network Referral Yes/No",
+      "form": "Timeliness"
+    },
+    "provider.name_license": {
+      "label": "Required: Provider Name/Licensure",
+      "form": "OAR and Timeliness"
+    },
+    "provider.phone": {
+      "label": "Required on OAR: Provider Phone",
+      "form": "OAR Psychotherapy"
+    },
+    "provider.date": {
+      "label": "Required: Provider/Form Date",
+      "form": "OAR and Timeliness"
+    }
+  }
+}

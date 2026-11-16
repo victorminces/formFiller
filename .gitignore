@@ -9,6 +9,8 @@ build/
 build-onefile/
 dist/
 dist-onefile/
+web/node_modules/
+web/dist/
 *.spec.bak
 *.zip
 *.exe

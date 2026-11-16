@@ -1,5 +1,12 @@
 # Reusable OAR + Demographic PDF Workflow
 
+## Browser App
+
+The local browser-only PDF generator lives in [`web/`](web/README.md). It can be
+built as a static site; `netlify.toml` configures deployment from `web/`.
+Only blank form templates and field maps are included in the published site.
+The browser app does not upload patient data or OCR supporting documents.
+
 ## AI Instructions
 
 If an AI is processing a packet, read `AI_WORKFLOW.md` first. It is the mandatory short workflow for source priority, field locking, conflict reporting, missing information, measured text fitting, and output folder placement.
