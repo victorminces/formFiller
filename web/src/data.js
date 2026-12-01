@@ -46,7 +46,7 @@ export function ageFromDOB(value, now = new Date()) {
 }
 
 export function diagnosisCode(value) {
-  return String(value || '').match(/\bF\d{2}(?:\.\d{1,2}|[A-Z])?\b/i)?.[0]?.toUpperCase() || '';
+  return String(value || '').match(/\b[A-TV-Z]\d{2}(?:\.[A-Z0-9]{1,4})?\b/i)?.[0]?.toUpperCase() || '';
 }
 
 export function patientName(data, fallback = 'Unnamed patient') {

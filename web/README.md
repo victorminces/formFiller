@@ -27,6 +27,8 @@ The highlighted mandatory data fields come from the same `field_maps/required_fi
 
 The web app uses no backend, analytics, CDN, or third-party requests at runtime. That does not by itself establish HIPAA compliance; hosting and deployment choices require a separate privacy and security review.
 
+The OAR prints the FY2027 CDC ICD-10-CM official short description for the selected primary diagnosis, with the code in its separate box. Its font size is measured and reduced as needed to fit the narrow description area, using two lines for long descriptions. The bundled descriptions apply to services from October 1, 2026 through September 30, 2027; update the catalog for later service dates using `node scripts/update-diagnosis-descriptions.mjs <CDC-code-descriptions-zip>`. A code/description match does not establish Optum coverage or medical necessity.
+
 ## Form assets
 
 `public/forms/` contains only blank templates, static backgrounds, widget geometry, and mappings. They are versioned snapshots of the desktop project's forms. When a form changes, update the maps and backgrounds together and visually review all generated PDFs before deploying.

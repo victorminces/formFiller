@@ -253,7 +253,7 @@ function makeField([key, label, kind]) {
   const title = node('label', 'field-label', label);
   if (schema.required[key]) title.append(node('span', 'required-star', '*'));
   header.append(title);
-  if (schema.extendedTextFields.includes(key) || fieldSpec(key).length) header.append(node('span', 'counter'));
+  if (key !== 'clinical.primary_diagnosis' && (schema.extendedTextFields.includes(key) || fieldSpec(key).length)) header.append(node('span', 'counter'));
   field.append(header);
   let control;
   if (kind === 'checkgroup') control = makeGroupControl(key);

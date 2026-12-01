@@ -15,10 +15,11 @@ export function loadResources() {
   resourcesPromise ??= Promise.all([
     fetchAsset('demographic_2024.json'), fetchAsset('demographic_widgets.json'),
     fetchAsset('oar_psychotherapy_2025.json'), fetchAsset('timeliness_2026.json'),
+    fetchAsset('diagnosis_short_descriptions.json'),
     fetchAsset('field_fit_spec.json'), fetchAsset('demographic_background.pdf', 'pdf'),
     fetchAsset('oar_background.pdf', 'pdf'), fetchAsset('timeliness_template.pdf', 'pdf'),
-  ]).then(([demographicMap, widgets, oarMap, timelinessMap, fitSpec, demographicPdf, oarPdf, timelinessPdf]) =>
-    ({ demographicMap, widgets, oarMap, timelinessMap, fitSpec, demographicPdf, oarPdf, timelinessPdf }));
+  ]).then(([demographicMap, widgets, oarMap, timelinessMap, diagnosisDescriptions, fitSpec, demographicPdf, oarPdf, timelinessPdf]) =>
+    ({ demographicMap, widgets, oarMap, timelinessMap, diagnosisDescriptions, fitSpec, demographicPdf, oarPdf, timelinessPdf }));
   return resourcesPromise;
 }
 
@@ -46,6 +47,30 @@ function drawText(page, value, x, y, font, size, maxWidth, key, form) {
     if (error instanceof FieldFitError) throw error;
     throw new Error(`${key} contains characters the PDF font cannot render. Use supported text or review the source.`);
   }
+}
+
+export function diagnosisPrintDetails(data, assets, font, item) {
+  const selected = get(data, 'clinical.primary_diagnosis');
+  const code = diagnosisCode(selected) || diagnosisCode(get(data, 'clinical.icd_code'));
+  if (!selected && !code) return { code: '', description: '', lines: [], size: item.size || 8 };
+  const description = assets.diagnosisDescriptions.descriptions[code];
+  if (!description) throw new Error(`Diagnosis ${code || selected} has no official short description in the bundled ICD-10-CM catalog. Select a listed diagnosis.`);
+  const baseSize = item.size || 8;
+  const measuredWidth = font.widthOfTextAtSize(description, baseSize);
+  if (measuredWidth <= item.max_width_points) return { code, description, lines: [description], size: baseSize };
+  const oneLineSize = Math.floor((baseSize * item.max_width_points / measuredWidth) * 100) / 100;
+  if (oneLineSize >= 6.5) return { code, description, lines: [description], size: oneLineSize };
+
+  const words = description.split(' ');
+  const splits = words.slice(1).map((_, index) => {
+    const lines = [words.slice(0, index + 1).join(' '), words.slice(index + 1).join(' ')];
+    const width = Math.max(...lines.map((line) => font.widthOfTextAtSize(line, 6.5)));
+    return { lines, width };
+  });
+  if (!splits.length) return { code, description, lines: [description], size: oneLineSize };
+  const best = splits.reduce((a, b) => a.width <= b.width ? a : b);
+  const size = Math.min(6.5, Math.floor((6.5 * item.max_width_points / best.width) * 100) / 100);
+  return { code, description, lines: best.lines, size };
 }
 
 function mark(page, x, y, size = 4.6) {
@@ -224,10 +249,7 @@ function oarText(item, data) {
   if ('literal' in item) return item.literal;
   if (item.key === 'client.full_name') return patientName(data, '');
   if (item.key === 'client.ethnicity') return (get(data, 'client.ethnicity_options', []) || []).join('; ') || get(data, item.key);
-  if (item.key === 'clinical.primary_diagnosis') return clean(get(data, item.key))
-    .replace(/\bF\d{2}(?:\.\d{1,2}|[A-Z])?\b/gi, '')
-    .replace(/^[\s:(),-]+|[\s:(),-]+$/g, '');
-  if (item.key === 'clinical.icd_code') return get(data, item.key) || diagnosisCode(get(data, 'clinical.primary_diagnosis'));
+  if (item.key === 'clinical.icd_code') return diagnosisCode(get(data, 'clinical.primary_diagnosis')) || diagnosisCode(get(data, item.key));
   return get(data, item.key);
 }
 
@@ -237,6 +259,13 @@ export async function makeOar(data, assets, signatureFile) {
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
   for (const item of assets.oarMap.marks) if (oarMark(item.key, data)) mark(doc.getPage(item.page), item.x, item.y, item.size || 4.6);
   for (const item of assets.oarMap.text) {
+    if (item.key === 'clinical.primary_diagnosis') {
+      const { lines, size } = diagnosisPrintDetails(data, assets, bold, item);
+      lines.forEach((line, index) => drawText(doc.getPage(item.page), line, item.x,
+        item.y + (lines.length === 2 ? 3.5 - index * 7 : 0), bold, size,
+        item.max_width_points, item.key, 'OAR'));
+      continue;
+    }
     const value = oarText(item, data);
     drawText(doc.getPage(item.page), value, item.x, item.y, item.bold ? bold : normal, item.size || 8,
       item.max_width_points, item.key || 'OAR text', 'OAR');
