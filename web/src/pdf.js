@@ -1,6 +1,6 @@
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { zipSync, strToU8 } from 'fflate';
-import { diagnosisCode, get, patientName } from './data.js';
+import { diagnosisCode, get, isYes, patientName } from './data.js';
 
 const root = `${import.meta.env?.BASE_URL || '/'}forms/`;
 let resourcesPromise;
@@ -13,13 +13,14 @@ async function fetchAsset(name, kind = 'json') {
 
 export function loadResources() {
   resourcesPromise ??= Promise.all([
+    fetchAsset('schema.json'),
     fetchAsset('demographic_2024.json'), fetchAsset('demographic_widgets.json'),
     fetchAsset('oar_psychotherapy_2025.json'), fetchAsset('timeliness_2026.json'),
     fetchAsset('diagnosis_short_descriptions.json'),
     fetchAsset('field_fit_spec.json'), fetchAsset('demographic_background.pdf', 'pdf'),
     fetchAsset('oar_background.pdf', 'pdf'), fetchAsset('timeliness_template.pdf', 'pdf'),
-  ]).then(([demographicMap, widgets, oarMap, timelinessMap, diagnosisDescriptions, fitSpec, demographicPdf, oarPdf, timelinessPdf]) =>
-    ({ demographicMap, widgets, oarMap, timelinessMap, diagnosisDescriptions, fitSpec, demographicPdf, oarPdf, timelinessPdf }));
+  ]).then(([schema, demographicMap, widgets, oarMap, timelinessMap, diagnosisDescriptions, fitSpec, demographicPdf, oarPdf, timelinessPdf]) =>
+    ({ schema, demographicMap, widgets, oarMap, timelinessMap, diagnosisDescriptions, fitSpec, demographicPdf, oarPdf, timelinessPdf }));
   return resourcesPromise;
 }
 
@@ -33,9 +34,14 @@ export class FieldFitError extends Error {
 const clean = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
 const lower = (value) => clean(value).toLowerCase();
 const normalize = (value) => lower(value).replace(/[^a-z0-9]/g, '');
-const truthy = (value) => value === true || ['yes', 'true', '1'].includes(lower(value));
+const truthy = isYes;
 const has = (data, key) => Boolean(clean(get(data, key)));
 const inGroup = (data, key, value) => (get(data, key, []) || []).some((item) => normalize(item) === normalize(value));
+
+function conditionalValue(data, key, schema) {
+  const condition = Object.values(schema.yesText).find(([yesKey, textKey]) => textKey === key);
+  return condition && !truthy(get(data, condition[0])) ? '' : get(data, key);
+}
 
 function drawText(page, value, x, y, font, size, maxWidth, key, form) {
   const text = clean(value);
@@ -99,7 +105,7 @@ function optionByKey(data, group, slug) {
   });
 }
 
-function demographicChecked(key, data) {
+export function demographicChecked(key, data) {
   const client = data.client || {};
   const eq = (field, value) => lower(client[field]) === value;
   if (key.startsWith('suffix_')) return inGroup(data, 'client.suffix_at_birth', suffixKeys[key.slice(7)]);
@@ -118,17 +124,18 @@ function demographicChecked(key, data) {
   const simple = {
     hispanic_yes: eq('hispanic_latino_status', 'yes'), hispanic_no: eq('hispanic_latino_status', 'no'),
     hispanic_unknown_not_reported: lower(client.hispanic_latino_status).includes('unknown'),
-    same_first_name: Boolean(client.same_first_name), same_last_name: Boolean(client.same_last_name),
-    same_middle_name: Boolean(client.same_middle_name),
+    same_first_name: truthy(client.same_first_name), same_last_name: truthy(client.same_last_name),
+    same_middle_name: truthy(client.same_middle_name),
     no_special_population_services: !client.special_population_services?.length || inGroup(data, 'client.special_population_services', 'No'),
-    discharge_acute: Boolean(client.discharge_acute), discharge_home: eq('patient_status', 'discharged home'),
-    discharge_facility: eq('patient_status', 'discharged to a facility') || Boolean(client.discharge_facility),
-    discharge_unknown_not_reported: lower(client.patient_status).includes('unknown') || Boolean(client.discharge_unknown_not_reported),
-    not_currently_enrolled: Boolean(client.not_currently_enrolled),
+    discharge_acute: truthy(client.discharge_acute), discharge_home: eq('patient_status', 'discharged home'),
+    discharge_facility: eq('patient_status', 'discharged to a facility') || truthy(client.discharge_acute) && Boolean(clean(client.discharge_facility)),
+    discharge_unknown_not_reported: lower(client.patient_status).includes('unknown') || truthy(client.discharge_unknown_not_reported),
+    not_currently_enrolled: truthy(client.not_currently_enrolled),
     court_status_unknown_not_reported: !client.court_status?.length || inGroup(data, 'client.court_status', 'Unknown/Not Reported'),
     phone_mobile: eq('phone_type', 'mobile'), phone_business: eq('phone_type', 'business'), phone_home: eq('phone_type', 'home'),
-    do_not_call: Boolean(client.do_not_call), do_not_leave_message: Boolean(client.do_not_leave_message),
-    address_physical: client.address_physical !== false, address_mailing: client.address_mailing !== false,
+    do_not_call: truthy(client.do_not_call), do_not_leave_message: truthy(client.do_not_leave_message),
+    address_physical: client.address_physical == null || truthy(client.address_physical),
+    address_mailing: client.address_mailing == null || truthy(client.address_mailing),
     marital_divorced: eq('marital_status', 'divorced'), marital_domestic_partnership: eq('marital_status', 'domestic partnership'),
     marital_married: eq('marital_status', 'married'), marital_never_married: ['never married', 'single'].includes(lower(client.marital_status)),
     marital_separated: eq('marital_status', 'separated'), marital_unknown: eq('marital_status', 'unknown'),
@@ -155,14 +162,14 @@ function demographicChecked(key, data) {
   return Boolean(simple[key]);
 }
 
-function demographicValue(key, data) {
+function demographicValue(key, data, schema) {
   const client = data.client || {};
   if (key === 'date_of_completion') return get(data, 'provider.date');
   if (key === 'full_name') return patientName(data, '');
-  if (key === 'current_first_name') return client.same_first_name ? '' : client.first_name;
-  if (key === 'current_last_name') return client.same_last_name ? '' : client.last_name;
-  if (key === 'current_middle_name') return client.same_middle_name ? '' : client.middle_name;
-  return client[key];
+  if (key === 'current_first_name') return truthy(client.same_first_name) ? '' : client.first_name;
+  if (key === 'current_last_name') return truthy(client.same_last_name) ? '' : client.last_name;
+  if (key === 'current_middle_name') return truthy(client.same_middle_name) ? '' : client.middle_name;
+  return conditionalValue(data, `client.${key}`, schema);
 }
 
 export async function makeDemographic(data, assets) {
@@ -170,7 +177,7 @@ export async function makeDemographic(data, assets) {
   const font = await doc.embedFont(StandardFonts.Helvetica);
   for (const [key, fieldName] of Object.entries(assets.demographicMap.text_fields)) {
     if (key === 'phone') continue;
-    const value = demographicValue(key, data);
+    const value = demographicValue(key, data, assets.schema);
     const widget = assets.widgets[fieldName]?.[0];
     if (!widget || !value) continue;
     const [left, bottom, right, top] = widget.rect;
@@ -202,13 +209,13 @@ export async function makeDemographic(data, assets) {
   return new Uint8Array(await doc.save());
 }
 
-function oarMark(key, data) {
+export function oarMark(key, data) {
   const c = data.clinical || {};
   const client = data.client || {};
   const eq = (field, value) => lower(c[field]) === value;
   const selectedRisk = (type, value) => (c.risk?.[type] || []).some((item) => lower(item) === value);
   const hasMeds = ['medication_1_name', 'medication_2_name', 'medication_3_name', 'medications'].some((item) => Boolean(clean(c[item])));
-  const group = ['group_therapy', 'group_participants', 'group_topic', 'group_sessions_begin_date', 'group_sessions_count', 'group_sessions_frequency'].some((item) => Boolean(clean(c[item])));
+  const group = truthy(c.group_therapy);
   const rules = {
     initial_request: lower(c.request_type).includes('initial'), continuing_request: lower(c.request_type).includes('continuing'),
     gender_male: lower(client.sex) === 'male', gender_female: lower(client.sex) === 'female',
@@ -217,15 +224,15 @@ function oarMark(key, data) {
     living_ilf: lower(client.living_situation) === 'ilf', living_board_care: ['board and care', 'b&c'].includes(lower(client.living_situation)),
     living_snf: lower(client.living_situation) === 'snf', living_other: lower(client.living_situation) === 'other',
     regional_center_yes: eq('regional_center_client', 'yes'), regional_center_no: lower(c.regional_center_client || 'No') === 'no',
-    justice_na: !c.justice_system_involvement_yes, justice_yes: Boolean(c.justice_system_involvement_yes),
-    cfwb_yes: Boolean(c.cfwb_referral_yes), cfwb_no: !c.cfwb_referral_yes,
+    justice_na: !truthy(c.justice_system_involvement_yes), justice_yes: truthy(c.justice_system_involvement_yes),
+    cfwb_yes: truthy(c.cfwb_referral_yes), cfwb_no: !truthy(c.cfwb_referral_yes),
     problem_list_reviewed: lower(c.problem_list_status).includes('review'), problem_list_no_changes: lower(c.problem_list_status).includes('no change'),
-    impairment_social_yes: Boolean(c.impairment_social), impairment_social_no: !c.impairment_social,
-    impairment_occupational_yes: Boolean(c.impairment_occupational), impairment_occupational_no: !c.impairment_occupational,
-    impairment_other_yes: Boolean(c.impairment_activities), impairment_other_no: !c.impairment_activities,
-    deterioration_yes: Boolean(c.impairment_deterioration), deterioration_no: !c.impairment_deterioration,
-    developmental_yes: Boolean(c.impairment_developmental), developmental_no: !c.impairment_developmental,
-    trauma_yes: Boolean(c.trauma_yes || c.trauma_history), trauma_no: !c.trauma_yes && !c.trauma_history,
+    impairment_social_yes: truthy(c.impairment_social), impairment_social_no: !truthy(c.impairment_social),
+    impairment_occupational_yes: truthy(c.impairment_occupational), impairment_occupational_no: !truthy(c.impairment_occupational),
+    impairment_other_yes: truthy(c.impairment_activities), impairment_other_no: !truthy(c.impairment_activities),
+    deterioration_yes: truthy(c.impairment_deterioration), deterioration_no: !truthy(c.impairment_deterioration),
+    developmental_yes: truthy(c.impairment_developmental), developmental_no: !truthy(c.impairment_developmental),
+    trauma_yes: truthy(c.trauma_yes), trauma_no: !truthy(c.trauma_yes),
     substance_no: lower(c.substance_use).startsWith('no'), substance_history: lower(c.substance_use).startsWith('history'),
     substance_current: lower(c.substance_use).startsWith('current'),
     suicidal_no: selectedRisk('suicidal', 'no'), suicidal_ideation: selectedRisk('suicidal', 'ideation'),
@@ -234,23 +241,23 @@ function oarMark(key, data) {
     homicidal_no: selectedRisk('homicidal', 'no'), homicidal_ideation: selectedRisk('homicidal', 'ideation'),
     homicidal_plan: selectedRisk('homicidal', 'plan'), homicidal_intent: selectedRisk('homicidal', 'intent'),
     homicidal_history_of_harm: selectedRisk('homicidal', 'history of harming others'),
-    no_medications: Boolean(c.no_medications) && !hasMeds,
-    interpreter_no: !c.interpreter_needed_yes && lower(c.interpreter_needed || 'No') === 'no',
-    interpreter_yes: Boolean(c.interpreter_needed_yes) || eq('interpreter_needed', 'yes'),
+    no_medications: truthy(c.no_medications) && !hasMeds,
+    interpreter_no: !truthy(c.interpreter_needed_yes) && lower(c.interpreter_needed || 'No') === 'no',
+    interpreter_yes: truthy(c.interpreter_needed_yes) || eq('interpreter_needed', 'yes'),
     group_therapy: group,
-    tcm_medical: Boolean(c.tcm_medical || c.tcm_medical_explain), tcm_social: Boolean(c.tcm_social || c.tcm_social_explain),
-    tcm_educational: Boolean(c.tcm_educational || c.tcm_educational_explain), tcm_other: Boolean(c.tcm_other || c.tcm_other_explain),
+    tcm_medical: truthy(c.tcm_medical), tcm_social: truthy(c.tcm_social),
+    tcm_educational: truthy(c.tcm_educational), tcm_other: truthy(c.tcm_other),
   };
   if (key.startsWith('employment_')) return eq('employment_status', key.slice(11).replaceAll('_', ' '));
   return Boolean(rules[key]);
 }
 
-function oarText(item, data) {
+function oarText(item, data, schema) {
   if ('literal' in item) return item.literal;
   if (item.key === 'client.full_name') return patientName(data, '');
   if (item.key === 'client.ethnicity') return (get(data, 'client.ethnicity_options', []) || []).join('; ') || get(data, item.key);
   if (item.key === 'clinical.icd_code') return diagnosisCode(get(data, 'clinical.primary_diagnosis')) || diagnosisCode(get(data, item.key));
-  return get(data, item.key);
+  return conditionalValue(data, item.key, schema);
 }
 
 export async function makeOar(data, assets, signatureFile) {
@@ -266,7 +273,7 @@ export async function makeOar(data, assets, signatureFile) {
         item.max_width_points, item.key, 'OAR'));
       continue;
     }
-    const value = oarText(item, data);
+    const value = oarText(item, data, assets.schema);
     drawText(doc.getPage(item.page), value, item.x, item.y, item.bold ? bold : normal, item.size || 8,
       item.max_width_points, item.key || 'OAR text', 'OAR');
   }
@@ -285,12 +292,11 @@ export async function makeTimeliness(data, assets) {
   const doc = await PDFDocument.load(assets.timelinessPdf);
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const c = data.clinical || {};
-  const p = data.provider || {};
   const times = ['first_contact_time', 'first_appointment_offered_time', 'first_appointment_rendered_time'];
   const values = {
     'client.full_name': patientName(data, ''), 'insurance.medi_cal_cin': get(data, 'insurance.medi_cal_cin'),
     'client.dob': get(data, 'client.dob'),
-    ...Object.fromEntries(Object.keys(assets.timelinessMap.text).filter((key) => key.startsWith('clinical.')).map((key) => [key, get(data, key)])),
+    ...Object.fromEntries(Object.keys(assets.timelinessMap.text).filter((key) => key.startsWith('clinical.')).map((key) => [key, conditionalValue(data, key, assets.schema)])),
     ...Object.fromEntries(Object.keys(assets.timelinessMap.text).filter((key) => key.startsWith('provider.')).map((key) => [key, get(data, key)])),
   };
   for (const key of times) values[`clinical.${key}`] = clean(values[`clinical.${key}`]).replace(/\s*(am|pm)$/i, '');

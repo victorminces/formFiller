@@ -2,8 +2,9 @@ import './style.css';
 import { createIcons, ClipboardList, Menu, Upload, Download, FileText, FileArchive, Trash2, PenLine, Undo2 } from 'lucide';
 import { PDFDocument, StandardFonts } from 'pdf-lib';
 import { unzipSync, strFromU8 } from 'fflate';
-import { blankData, get, mergeImported, missingRequired, patientName, toISO, updateField } from './data.js';
+import { blankData, conditionalConflicts, diagnosisCode, diagnosisConflict, get, isYes, mergeImported, missingRequired, patientName, toISO, updateField } from './data.js';
 import { archiveFiles, generateAll, jsonBytes, loadResources } from './pdf.js';
+import { optumHandbookCategory, optumHandbookUrl } from './optum.js';
 import { bindSignatureCanvas, drawSignature, drawnSignatureFile } from './signature.js';
 
 const icons = { ClipboardList, Menu, Upload, Download, FileText, FileArchive, Trash2, PenLine, Undo2 };
@@ -19,6 +20,8 @@ const fonts = {
   bold: await metricsDoc.embedFont(StandardFonts.HelveticaBold),
 };
 const sections = schema.sections.filter(([name]) => name !== 'Output');
+const yesTextFields = new Set([...sections.flatMap(([, fields]) => fields), ...schema.optionalOarServiceFields]
+  .filter(([, , kind]) => kind === 'yes_text').map(([key]) => key));
 const state = {
   data: blankData(), section: 0, signature: null, signatureMode: 'upload', signatureStrokes: [],
   sources: [], sourcesOpen: false, results: [], busy: false,
@@ -76,9 +79,15 @@ function sectionTitle(name) { return name.replace(/^Demographic - /, 'Demographi
 
 function fieldSpec(key) {
   const specs = [];
+  const effectiveKey = yesTextFields.has(key) ? schema.yesText[key]?.[1] || key : key;
   for (const form of ['demographic', 'oar', 'timeliness']) {
-    const found = assets.fitSpec[form]?.[key];
+    const found = assets.fitSpec[form]?.[effectiveKey];
     if (found) specs.push({ form, ...found });
+  }
+  if (!assets.fitSpec.oar?.[effectiveKey]) {
+    const item = assets.oarMap.text.find((entry) => entry.key === effectiveKey);
+    if (item) specs.push({ form: 'oar', font: item.bold ? 'Helvetica-Bold' : 'Helvetica',
+      font_size: item.size || 8, max_width_points: item.max_width_points, example_fit_chars: item.max_chars });
   }
   if (key === 'client.ethnicity_options') {
     const found = assets.fitSpec.oar?.['client.ethnicity'];
@@ -107,9 +116,22 @@ function refreshFieldStatus() {
   document.querySelectorAll('.field[data-key]').forEach((field) => {
     const key = field.dataset.key;
     field.classList.toggle('missing', missing.has(key));
+    if (key === 'clinical.primary_diagnosis') {
+      const selected = get(state.data, key);
+      const code = diagnosisCode(selected);
+      const category = optumHandbookCategory(code);
+      const status = field.querySelector('.diagnosis-status');
+      const badge = status.querySelector('.diagnosis-badge');
+      const select = field.querySelector('select');
+      status.hidden = !selected;
+      badge.textContent = !code ? 'Select a coded diagnosis to generate PDFs'
+        : category ? `Optum handbook-listed: ${category}` : 'Not in a handbook-listed category';
+      badge.classList.toggle('listed', Boolean(category));
+      select.classList.toggle('optum-listed', Boolean(category));
+    }
     const counter = field.querySelector('.counter');
     if (!counter) return;
-    const value = get(state.data, key);
+    const value = get(state.data, yesTextFields.has(key) ? schema.yesText[key]?.[1] || key : key);
     const status = fitStatus(key, value);
     const length = Array.isArray(value) ? value.join('; ').length : String(value ?? '').length;
     counter.textContent = status.hint ? `${length} / ~${status.hint}` : `${length}`;
@@ -159,7 +181,11 @@ function makeTextControl(key, kind) {
   if (options?.length > 6 || key === 'clinical.primary_diagnosis') {
     const select = node('select');
     select.dataset.control = key;
-    for (const option of options) select.append(new Option(option || 'Select...', option));
+    for (const option of new Set(options)) {
+      const entry = new Option(option || 'Select...', option);
+      if (key === 'clinical.primary_diagnosis' && optumHandbookCategory(diagnosisCode(option))) entry.className = 'optum-listed-option';
+      select.append(entry);
+    }
     if (value && !options.includes(value)) select.append(new Option(value, value));
     select.value = value || '';
     select.addEventListener('change', () => update(key, select.value));
@@ -229,10 +255,14 @@ function makeYesTextControl(key) {
   const label = node('label', 'toggle-row');
   const check = node('input');
   check.type = 'checkbox';
-  check.checked = Boolean(get(state.data, yesKey));
+  check.checked = isYes(get(state.data, yesKey));
   check.addEventListener('change', () => {
     update(yesKey, check.checked);
     input.disabled = !check.checked;
+    if (!check.checked) {
+      input.value = '';
+      update(textKey, '');
+    }
   });
   label.append(check, node('span', '', 'Yes'));
   const input = node('input');
@@ -263,11 +293,22 @@ function makeField([key, label, kind]) {
     control = node('label', 'toggle-row');
     const input = node('input');
     input.type = 'checkbox';
-    input.checked = Boolean(get(state.data, key));
+    input.checked = isYes(get(state.data, key));
     input.addEventListener('change', () => update(key, input.checked));
     control.append(input, node('span', '', 'Yes'));
   } else control = makeTextControl(key, kind);
   field.append(control);
+  if (key === 'clinical.primary_diagnosis') {
+    const status = node('div', 'diagnosis-status');
+    status.setAttribute('aria-live', 'polite');
+    const badge = node('span', 'diagnosis-badge');
+    const link = node('a', '', 'Optum handbook');
+    link.href = optumHandbookUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    status.append(badge, link, node('small', '', 'Category listing is not a payment determination.'));
+    field.append(status);
+  }
   return field;
 }
 
@@ -420,6 +461,11 @@ function renderResults() {
 
 async function generate() {
   const missing = missingRequired(state.data, schema);
+  const conflicts = conditionalConflicts(state.data, schema);
+  if (conflicts.length) {
+    notice(`Review unchecked detail fields before generating: ${conflicts.join(', ')}.`, true);
+    return;
+  }
   if (state.busy) return;
   state.busy = true;
   document.querySelector('#generate').disabled = true;
@@ -445,6 +491,7 @@ async function importFiles(file) {
       input = JSON.parse(strFromU8(json[1]));
       sources = Object.entries(entries).filter(([name]) => !name.endsWith('/') && name !== json[0]).map(([name, bytes]) => new File([bytes], name.split('/').at(-1)));
     } else input = JSON.parse(await file.text());
+    const conflict = diagnosisConflict(input);
     state.data = mergeImported(input);
     state.sources = sources;
     state.signature = null;
@@ -455,7 +502,10 @@ async function importFiles(file) {
     state.section = 0;
     renderSection();
     renderResults();
-    notice('Intake data loaded.');
+    const conditional = conditionalConflicts(state.data, schema);
+    const messages = [conflict && `Intake ICD code ${conflict.stored} differed from selected diagnosis ${conflict.selected}; using ${conflict.selected}.`,
+      conditional.length && `Review unchecked detail fields: ${conditional.join(', ')}.`].filter(Boolean);
+    notice(messages.join(' ') || 'Intake data loaded.', messages.length > 0);
   } catch (error) { notice(`Could not open intake: ${error.message}`, true); }
 }
 

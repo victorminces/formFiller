@@ -46,7 +46,25 @@ export function ageFromDOB(value, now = new Date()) {
 }
 
 export function diagnosisCode(value) {
-  return String(value || '').match(/\b[A-TV-Z]\d{2}(?:\.[A-Z0-9]{1,4})?\b/i)?.[0]?.toUpperCase() || '';
+  return String(value || '').match(/(?:^|[^A-Z0-9.])([A-TV-Z]\d{2}(?:\.[A-Z0-9]{1,4})?)(?=$|[^A-Z0-9.])/i)?.[1]?.toUpperCase() || '';
+}
+
+export function diagnosisConflict(input) {
+  const selected = diagnosisCode(input?.clinical?.primary_diagnosis);
+  const stored = diagnosisCode(input?.clinical?.icd_code);
+  return selected && stored && selected !== stored ? { selected, stored } : null;
+}
+
+export function isYes(value) {
+  return value === true || ['yes', 'true', '1'].includes(String(value ?? '').trim().toLowerCase());
+}
+
+export function conditionalConflicts(data, schema) {
+  return Object.entries(schema.yesText).filter(([, [yesKey, textKey]]) => {
+    const detail = get(data, textKey);
+    const selected = get(data, yesKey);
+    return String(detail ?? '').trim() && !isYes(selected);
+  }).map(([, [, , label]]) => label);
 }
 
 export function patientName(data, fallback = 'Unnamed patient') {
@@ -99,8 +117,10 @@ export function mergeImported(input, now = new Date()) {
   }
   if (input?.clinical?.risk) fresh.clinical.risk = { ...fresh.clinical.risk, ...input.clinical.risk };
   if (typeof fresh.clinical.out_of_network_referral === 'boolean') fresh.clinical.out_of_network_referral = fresh.clinical.out_of_network_referral ? 'Yes' : 'No';
-  if (fresh.client.same_first_name) fresh.client.name_at_birth_first = fresh.client.first_name;
-  if (fresh.client.same_last_name) fresh.client.name_at_birth_last = fresh.client.last_name;
+  const selectedCode = diagnosisCode(fresh.clinical.primary_diagnosis);
+  if (selectedCode) fresh.clinical.icd_code = selectedCode;
+  if (isYes(fresh.client.same_first_name)) fresh.client.name_at_birth_first = fresh.client.first_name;
+  if (isYes(fresh.client.same_last_name)) fresh.client.name_at_birth_last = fresh.client.last_name;
   fresh.client.age = ageFromDOB(fresh.client.dob, now);
   fresh.client.full_name = patientName(fresh);
   return fresh;
@@ -110,10 +130,10 @@ export function updateField(data, key, value) {
   const previous = get(data, key);
   set(data, key, value);
   if (key === 'client.first_name') {
-    if (get(data, 'client.same_first_name') || !get(data, 'client.name_at_birth_first')) set(data, 'client.name_at_birth_first', value);
+    if (isYes(get(data, 'client.same_first_name')) || !get(data, 'client.name_at_birth_first')) set(data, 'client.name_at_birth_first', value);
   }
   if (key === 'client.last_name') {
-    if (get(data, 'client.same_last_name') || !get(data, 'client.name_at_birth_last')) set(data, 'client.name_at_birth_last', value);
+    if (isYes(get(data, 'client.same_last_name')) || !get(data, 'client.name_at_birth_last')) set(data, 'client.name_at_birth_last', value);
   }
   if (key === 'client.same_first_name' && value) set(data, 'client.name_at_birth_first', get(data, 'client.first_name'));
   if (key === 'client.same_last_name' && value) set(data, 'client.name_at_birth_last', get(data, 'client.last_name'));

@@ -659,6 +659,26 @@
       "fit_method": "measure_rendered_width"
     },
     {
+      "key": "clinical.medication_3_name",
+      "page": 0,
+      "x": 60.0,
+      "y": 80.0,
+      "size": 7.5,
+      "max_chars": 40,
+      "max_width_points": 125.0,
+      "fit_method": "measure_rendered_width"
+    },
+    {
+      "key": "clinical.medication_3_dosage",
+      "page": 0,
+      "x": 191.6,
+      "y": 80.0,
+      "size": 7.5,
+      "max_chars": 36,
+      "max_width_points": 120.0,
+      "fit_method": "measure_rendered_width"
+    },
+    {
       "key": "clinical.interventions",
       "page": 1,
       "x": 187.0,

@@ -46,6 +46,14 @@ h1 { font-size: 21px; line-height: 1.2; margin: 0; font-weight: 700; }
 .counter.over { color: #b53b32; font-weight: 700; }
 .field input[type=text], .field input[type=date], .field select, .field textarea { width: 100%; min-width: 0; border: 1px solid #b7c6c6; border-radius: 4px; color: #203035; background: #fff; padding: 8px 10px; font-size: 13px; line-height: 1.35; min-height: 36px; }
 .field select { padding-right: 28px; }
+.field select.optum-listed { border-color: #348363; background-color: #eef8f1; color: #125d41; }
+.field select option.optum-listed-option { color: #11613f; background-color: #e9f5ed; }
+.diagnosis-status { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; margin-top: 6px; font-size: 11px; line-height: 1.35; color: #596c6b; }
+.diagnosis-status[hidden] { display: none; }
+.diagnosis-status a { color: #246c78; }
+.diagnosis-status small { font-size: inherit; }
+.diagnosis-badge { border: 1px solid #c5cecb; border-radius: 3px; background: #f1f3f2; padding: 2px 6px; color: #53615f; }
+.diagnosis-badge.listed { border-color: #9cccb0; background: #e9f5ed; color: #125d41; font-weight: 650; }
 .field textarea { min-height: 82px; resize: vertical; }
 .field.missing input:not([type=checkbox]), .field.missing select, .field.missing textarea, .field.missing .choice-list, .field.missing .check-grid { border-color: #bc5749; background: #fff8f7; }
 .field input:disabled { background: #eef1f1; color: #647172; }

@@ -29,6 +29,10 @@ The web app uses no backend, analytics, CDN, or third-party requests at runtime.
 
 The OAR prints the FY2027 CDC ICD-10-CM official short description for the selected primary diagnosis, with the code in its separate box. Its font size is measured and reduced as needed to fit the narrow description area, using two lines for long descriptions. The bundled descriptions apply to services from October 1, 2026 through September 30, 2027; update the catalog for later service dates using `node scripts/update-diagnosis-descriptions.mjs <CDC-code-descriptions-zip>`. A code/description match does not establish Optum coverage or medical necessity.
 
+Green diagnosis choices correspond to categories listed in Optum San Diego's [March 2026 FFS handbook](https://optumsandiego.com/content/dam/san-diego/documents/ffsproviders/manuals/FFS%20Operations%20Handbook.pdf#page=40). This is an inferred category match, not an Optum code-level approval or a payment determination. The handbook's older Title 9 diagnosis-only language conflicts with [DHCS BHIN 26-002](https://www.dhcs.ca.gov/wp-content/uploads/2026/05/BHIN-26-002-Access-Criteria.pdf#page=8), which says a mental health diagnosis is not a prerequisite for access to covered SMHS. Eligibility, clinical appropriateness, service authorization, contract terms, and current DHCS guidance still govern reimbursement.
+
+When a JSON intake contains an ICD code that conflicts with its selected diagnosis, the selected diagnosis controls the PDFs and the app reports the mismatch. It also reports imported explanation text paired with an unchecked Yes box, and blocks generation until that conflict is reviewed.
+
 ## Form assets
 
 `public/forms/` contains only blank templates, static backgrounds, widget geometry, and mappings. They are versioned snapshots of the desktop project's forms. When a form changes, update the maps and backgrounds together and visually review all generated PDFs before deploying.
